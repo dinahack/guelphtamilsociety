@@ -389,8 +389,34 @@ nav a:hover,nav a:focus-visible,nav a.act{background:var(--gold-l);color:var(--m
 #contact .fact .social svg{width:20px;height:20px}
 @media(max-width:760px){#contact .fact{height:auto;margin-top:28px}#contact .fact h3{font-size:1.25rem}#contact .fact dt{font-size:1rem}}
 </style>
+<style>
+/* Membership announcement popup */
+.membership-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:14px;background:rgba(31,5,12,.78);backdrop-filter:blur(5px)}
+.membership-modal-card{position:relative;display:flex;flex-direction:column;align-items:center;max-width:min(92vw,620px);max-height:calc(100dvh - 28px);padding:12px;background:var(--card,#fff8e6);border:2px solid var(--gold);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.membership-modal-card img{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 150px);object-fit:contain;border-radius:10px}
+.membership-modal-close{position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(77,13,24,.25);border-radius:50%;background:rgba(255,248,230,.96);color:var(--maroon-d);font:800 1.65rem/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.membership-modal-close:hover,.membership-modal-close:focus-visible{background:var(--gold);outline:3px solid rgba(255,200,69,.4);outline-offset:2px}
+.membership-modal-actions{padding:12px 4px 2px}
+.membership-modal-actions .btn{min-width:0;justify-content:center;gap:6px;padding:8px 14px;font-size:clamp(1.12rem,3vw,1.35rem);animation:membershipCtaBlink 3.2s ease-in-out infinite}
+.membership-modal-emoji{font-size:1.3em;line-height:1}
+.membership-modal-arrow{display:inline-block;font-size:1.25em;line-height:1;animation:membershipArrowMove 3.2s ease-in-out infinite}
+@keyframes membershipCtaBlink{0%,100%{opacity:1}50%{opacity:.58}}
+@keyframes membershipArrowMove{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body.modal-open{overflow:hidden}
+@media(max-width:560px){.membership-modal{padding:10px}.membership-modal-card{max-width:94vw;padding:9px;border-radius:14px}.membership-modal-card img{max-height:calc(100dvh - 150px)}.membership-modal-close{top:6px;right:6px;width:36px;height:36px;font-size:1.4rem}.membership-modal-actions{padding-top:9px}.membership-modal-actions .btn{width:min(100%,280px);min-width:0}}
+@media(prefers-reduced-motion:reduce){.membership-modal-card{scroll-behavior:auto}.membership-modal-actions .btn,.membership-modal-arrow{animation:none}}
+</style>
 </head>
 <body id="top">
+<div class="membership-modal" id="membershipModal" role="dialog" aria-modal="true" aria-labelledby="membershipModalTitle">
+  <div class="membership-modal-card">
+    <button class="membership-modal-close" id="membershipModalClose" type="button" aria-label="Close membership announcement">&times;<span class="sr-only">Close</span></button>
+    <h2 id="membershipModalTitle" class="sr-only">GTS Annual Membership</h2>
+    <img src="https://lh3.googleusercontent.com/d/1JXzufV-IcBOV09w0lZ0qWWZbXCIq8ZOk=w1600" alt="GTS Annual Membership flyer">
+    <div class="membership-modal-actions"><a class="btn" href="membership.html"><span class="membership-modal-emoji" aria-hidden="true">👥</span> Become A Member <span class="membership-modal-arrow" aria-hidden="true">&rarr;</span></a></div>
+  </div>
+</div>
 <div id="prog" aria-hidden="true"></div>
 <header>
   <a id="siteBrand" href="#top" aria-label="Go to the top of the page"><span>தமிழ் சமூகம் · Guelph</span></a>
@@ -968,6 +994,17 @@ const navToggle=document.querySelector("#navToggle"),mainNav=document.querySelec
 if(navToggle&&mainNav){
   navToggle.addEventListener("click",()=>{const open=document.body.classList.toggle("nav-open");navToggle.setAttribute("aria-expanded",String(open));navToggle.querySelector("span:last-child").textContent=open?"Close":"Menu"});
   mainNav.addEventListener("click",event=>{if(event.target.closest("a")){document.body.classList.remove("nav-open");navToggle.setAttribute("aria-expanded","false");navToggle.querySelector("span:last-child").textContent="Menu"}});
+}
+</script>
+<script>
+const membershipModal=document.querySelector("#membershipModal"),membershipModalClose=document.querySelector("#membershipModalClose");
+if(membershipModal&&membershipModalClose){
+  document.body.classList.add("modal-open");
+  membershipModalClose.focus();
+  const closeMembershipModal=()=>{membershipModal.hidden=true;document.body.classList.remove("modal-open")};
+  membershipModalClose.addEventListener("click",closeMembershipModal);
+  membershipModal.addEventListener("click",event=>{if(event.target===membershipModal)closeMembershipModal()});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!membershipModal.hidden)closeMembershipModal()});
 }
 </script>
 </body>
