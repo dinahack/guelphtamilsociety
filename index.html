@@ -373,6 +373,22 @@ nav a:hover,nav a:focus-visible,nav a.act{background:var(--gold-l);color:var(--m
 .nav-toggle{display:none;border:1px solid rgba(255,200,69,.5);border-radius:999px;background:rgba(255,248,230,.1);color:#fbeccb;padding:8px 12px;font:700 .85rem/1 system-ui,sans-serif;align-items:center;gap:6px;cursor:pointer}
 @media(max-width:700px){header #siteBrand{width:auto;flex:1;justify-content:flex-start}.nav-toggle{display:inline-flex}header nav{display:none}body.nav-open header nav{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;overflow:visible;padding:6px;border-radius:14px}body.nav-open header nav a{justify-content:center;width:100%;min-height:42px}}
 </style>
+<style>
+/* Contact card hierarchy and spacing */
+#contact .about{align-items:stretch}
+#contact .fact{height:100%;display:flex;flex-direction:column}
+#contact .fact h3{margin:0 0 18px;font-size:1.35rem;line-height:1.2}
+#contact .fact dl{margin:0}
+#contact .fact dt{margin-top:17px;color:var(--maroon);font-size:1.02rem;font-weight:800;line-height:1.25}
+#contact .fact dt:first-of-type{margin-top:0}
+#contact .fact dd{margin:5px 0 0;color:var(--ink);font-size:1rem;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+#contact .fact dd a{color:var(--maroon);font-weight:700}
+#contact .fact .social{display:flex;align-items:center;gap:12px;margin-top:8px}
+#contact .fact .social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(122,15,30,.22);border-radius:50%;background:var(--bg);text-decoration:none;transition:transform .2s,background .2s,color .2s}
+#contact .fact .social a:hover{transform:translateY(-2px);background:var(--maroon);color:#fff8e6}
+#contact .fact .social svg{width:20px;height:20px}
+@media(max-width:760px){#contact .fact{height:auto;margin-top:28px}#contact .fact h3{font-size:1.25rem}#contact .fact dt{font-size:1rem}}
+</style>
 </head>
 <body id="top">
 <div id="prog" aria-hidden="true"></div>

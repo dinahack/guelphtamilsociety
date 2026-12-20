@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#4d0914">
 <meta name="description" content="Become a member of the Guelph Tamil Society.">
-<title>GTS Membership | Guelph Tamil Society</title>
+<title>GTS Annual Membership | Guelph Tamil Society</title>
 <link rel="icon" href="gts-crest.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,21 +21,62 @@ main{max-width:1100px;margin:auto;padding:42px 22px 64px}
 .card{margin-top:24px;padding:38px 42px;background:var(--card);border-top:5px solid var(--gold);border-radius:14px;box-shadow:0 12px 30px #4d0d1820}
 h1{margin:0;color:var(--maroon-d);font-family:"Noto Serif Tamil",Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1}
 .rule{width:70px;height:4px;margin:18px 0 20px;background:var(--gold)}
-.intro{max-width:760px;margin:0 0 28px;font-size:1.1rem}
+.intro{max-width:100%;margin:0 0 28px;font-size:1.1rem}
+.membership-details{margin:0 0 32px;padding:26px 28px;background:#fff3d2;border:1px solid #e0b64d;border-radius:14px}
+.membership-details h2{margin:26px 0 12px;color:var(--maroon-d);font-family:"Noto Serif Tamil",Georgia,serif;font-size:1.55rem;line-height:1.2}
+.member-benefit{padding:16px 18px;background:var(--maroon-d);border-radius:10px;color:#fff8e6;font-weight:600}
+.member-benefit strong{display:block;margin-bottom:4px;color:var(--gold-l);font-family:"Noto Serif Tamil",Georgia,serif;font-size:1.15rem}
+.benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.benefit-card{padding:16px 18px;background:var(--card);border:1px solid #e0b64d;border-radius:10px}
+.benefit-card h3{margin:0 0 8px;color:var(--maroon);font-size:1.05rem}
+.benefit-card ul{margin:0;padding-left:20px;color:var(--ink)}
+.benefit-card li{margin:3px 0}
+.fee-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fee-card{padding:16px;text-align:center;background:var(--card);border:2px solid var(--gold);border-radius:10px}
+.fee-card h3{margin:0 0 8px;color:var(--green);font-size:1.3rem}
+.fee{display:block;color:var(--maroon);font-size:2.45rem;font-weight:800;line-height:1.1}
+.fee-card p{margin:10px 0 0;font-size:1.02rem;line-height:1.4}
+.register-prompt{margin:0 0 12px;padding:14px 18px;background:var(--maroon-d);border-radius:10px;color:#fff8e6;text-align:center}
+.register-prompt strong{display:block;color:var(--gold-l);font-family:"Noto Serif Tamil",Georgia,serif;font-size:1.2rem}
+.register-prompt span{display:block;margin-top:2px}
 .embed-shell{min-height:450px;padding:8px;border:1px solid #d5b986;border-radius:12px;background:#fffdf6;overflow:hidden}
 [data-zeffy-embed]{width:100%}
 .fallback{position:relative;overflow:hidden;width:100%;height:450px;padding-top:450px}
 .fallback iframe{position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;border:0}
-@media(max-width:700px){main{padding:30px 14px 44px}.card{padding:28px 16px}.embed-shell{padding:4px}.fallback{height:600px;padding-top:600px}}
+@media(max-width:700px){main{padding:30px 14px 44px}.card{padding:28px 16px}.embed-shell{padding:4px}.fallback{height:600px;padding-top:600px}.membership-details{padding:22px 16px}.benefit-grid{grid-template-columns:1fr}.fee-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fee-card:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <main>
   <a class="back" href="index.html">← Back to Guelph Tamil Society</a>
   <section class="card" aria-labelledby="page-title">
-    <h1 id="page-title">GTS Membership</h1>
+    <h1 id="page-title">GTS Annual Membership</h1>
     <div class="rule"></div>
-    <p class="intro">Join the Guelph Tamil Society and help strengthen our Tamil community through culture, connection, and shared experiences.</p>
+    <p class="intro">Join the Guelph Tamil Society and be part of a vibrant community that celebrates Tamil heritage, builds lasting friendships, and creates meaningful experiences through cultural events, recreational activities, and community engagement. Together, let us preserve our traditions, empower future generations, and strengthen our sense of belonging.</p>
+    <section class="membership-details" aria-label="Membership information">
+      <div class="member-benefit">
+        <strong>Exclusive member benefit</strong>
+        Enjoy special discounted pricing at Guelph Tamil Society cultural festivals throughout the year.
+      </div>
+
+      <h2>A year full of culture, activities &amp; togetherness</h2>
+      <div class="benefit-grid">
+        <article class="benefit-card"><h3>Culture &amp; Celebrations</h3><ul><li>Grand Pongal</li><li>Family Night</li><li>Multicultural events</li></ul></article>
+        <article class="benefit-card"><h3>Sports &amp; Activities</h3><ul><li>Summer sports &amp; tournaments</li><li>Indoor winter sports</li><li>Summer trekking</li><li>Group camping</li></ul></article>
+        <article class="benefit-card"><h3>Family &amp; Community</h3><ul><li>Community potlucks</li><li>Family picnics</li><li>Social gatherings</li></ul></article>
+        <article class="benefit-card"><h3>Kids &amp; Youth Programs</h3><ul><li>Kids&rsquo; learning &amp; fun activities</li><li>High school students&rsquo; gatherings</li><li>Youth group activities</li></ul></article>
+        <article class="benefit-card"><h3>Education &amp; Fine Arts</h3><ul><li>Educational sessions</li><li>Fine arts clubs for dance, music &amp; drama</li></ul></article>
+        <article class="benefit-card"><h3>Get Involved</h3><ul><li>Volunteering opportunities</li></ul></article>
+      </div>
+
+      <h2 id="membership-details-title">2027 Membership fees</h2>
+      <div class="fee-grid">
+        <article class="fee-card"><h3>Family</h3><span class="fee">$25</span><p>CAD / year<br>Maximum 5 members<br>(2 adults + 3 kids)</p></article>
+        <article class="fee-card"><h3>Individual adult</h3><span class="fee">$15</span><p>CAD / year</p></article>
+        <article class="fee-card"><h3>Student</h3><span class="fee">Free</span><p>First year for University of Guelph students and students residing in Guelph. Discounted membership in subsequent years.</p></article>
+      </div>
+    </section>
+    <div class="register-prompt"><strong>Register your membership today!</strong><span>Choose your membership option below and join the GTS family.</span></div>
     <div class="embed-shell">
       <div data-zeffy-embed data-form-url="/embed/ticketing/guelph-tamil-societys-memberships"></div>
       <div class="fallback" data-zeffy-embed-fallback style="display:none;">
