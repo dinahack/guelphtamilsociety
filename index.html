@@ -392,6 +392,7 @@ nav a:hover,nav a:focus-visible,nav a.act{background:var(--gold-l);color:var(--m
 <style>
 /* Membership announcement popup */
 .membership-modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:14px;background:rgba(31,5,12,.78);backdrop-filter:blur(5px)}
+.membership-modal[hidden]{display:none}
 .membership-modal-card{position:relative;display:flex;flex-direction:column;align-items:center;max-width:min(92vw,620px);max-height:calc(100dvh - 28px);padding:12px;background:var(--card,#fff8e6);border:2px solid var(--gold);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
 .membership-modal-card img{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 150px);object-fit:contain;border-radius:10px}
 .membership-modal-close{position:absolute;top:8px;right:8px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(77,13,24,.25);border-radius:50%;background:rgba(255,248,230,.96);color:var(--maroon-d);font:800 1.65rem/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.18)}
